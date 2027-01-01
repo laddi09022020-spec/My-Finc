@@ -1,0 +1,12 @@
+{
+  "name": "My Finance Manager Online",
+  "short_name": "My Finance",
+  "description": "Personal and CLUB 97 Finance Manager",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": []
+}
