@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,879 +9,440 @@
 <meta name="apple-mobile-web-app-title" content="My Finance">
 <title>My Finance Manager — Online</title>
 <link rel="manifest" href="./manifest.json">
-
 <style>
-:root {
- color-scheme:dark;
- --bg:#0b1220;
- --panel:#142136;
- --panel2:#1b2b42;
- --line:#2a3b54;
- --txt:#eef4ff;
- --muted:#9aabc1;
- --green:#55d6a7;
- --red:#ff8290;
- --blue:#82b2ff;
-}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142136;--panel2:#1b2b42;--line:#2a3b54;--txt:#eef4ff;--muted:#9aabc1;--green:#55d6a7;--red:#ff8290;--blue:#82b2ff}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(circle at 5% 0,#1b3150 0,transparent 35%),var(--bg);
- color:var(--txt);
- font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
-}
-header{
- max-width:1100px;
- margin:auto;
- padding:18px 16px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px
-}
+body{margin:0;background:radial-gradient(circle at 5% 0,#1b3150 0,transparent 35%),var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{max-width:1100px;margin:auto;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;gap:11px;align-items:center}
-.logo{
- width:42px;height:42px;border-radius:14px;
- background:linear-gradient(135deg,#55d6a7,#82b2ff);
- color:#081522;display:grid;place-items:center;
- font-weight:900;font-size:20px
-}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#55d6a7,#82b2ff);color:#081522;display:grid;place-items:center;font-weight:900;font-size:20px}
 h1{font-size:19px;margin:0}
 .sub,.muted,small{color:var(--muted)}
 .sub{font-size:12px;margin-top:3px}
 main{max-width:1100px;margin:auto;padding:0 14px 100px}
-.panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;padding:15px;margin:12px 0
-}
-.hero{
- background:linear-gradient(120deg,#193755,#17263b);
- padding:20px;border-radius:20px;border:1px solid #34516d
-}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(120deg,#193755,#17263b);padding:20px;border-radius:20px;border:1px solid #34516d}
 .hero h2{margin:0 0 6px;font-size:22px}
 .hero p{margin:0;color:#c2d0e0;font-size:13px;line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-.stat{
- background:var(--panel);border:1px solid var(--line);
- border-radius:15px;padding:14px
-}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
 .stat small{font-size:11px}
 .stat strong{display:block;font-size:21px;margin-top:7px}
 .green{color:var(--green)}
 .red{color:var(--red)}
-.tabs{
- display:flex;gap:6px;overflow:auto;padding:8px 0;
- position:sticky;top:0;background:#0b1220ee;z-index:3
-}
+.tabs{display:flex;gap:6px;overflow:auto;padding:8px 0;position:sticky;top:0;background:#0b1220ee;z-index:3}
 .tabs button{white-space:nowrap}
-button{
- border:1px solid var(--line);
- background:var(--panel2);
- color:var(--txt);
- padding:10px 13px;border-radius:11px;
- font:inherit;cursor:pointer
-}
-button.primary{
- background:linear-gradient(120deg,#55d6a7,#82b2ff);
- color:#071522;border:0;font-weight:750
-}
-button.danger{color:var(--red)}
+.btn,button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;font:inherit;cursor:pointer}
+.btn.primary,button.primary{background:linear-gradient(120deg,#55d6a7,#82b2ff);color:#071522;border:0;font-weight:750}
+.btn.danger{color:var(--red)}
 .view{display:none}
 .view.active{display:block}
-.row{
- display:flex;align-items:center;
- justify-content:space-between;gap:10px
-}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .item{border-bottom:1px solid var(--line);padding:12px 0}
 .item:last-child{border:0}
 .item b{font-size:14px}
 .item small{display:block;margin-top:4px;font-size:12px}
-input,select,textarea{
- width:100%;margin:5px 0 12px;padding:11px;
- border:1px solid #344963;border-radius:10px;
- background:#0c1727;color:var(--txt);font:inherit
-}
+input,select,textarea{width:100%;margin:5px 0 12px;padding:11px;border:1px solid #344963;border-radius:10px;background:#0c1727;color:var(--txt);font:inherit}
 label{font-size:12px;color:#bdcadd}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .empty{text-align:center;padding:24px;color:var(--muted)}
-.notice{
- background:#10243a;border:1px solid #284967;
- padding:12px;border-radius:12px;
- font-size:12px;line-height:1.5;color:#c2d4e8
-}
+.notice{background:#10243a;border:1px solid #284967;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;color:#c2d4e8}
 .auth{max-width:460px;margin:8vh auto;padding:18px}
 .hidden{display:none!important}
-.badge{
- font-size:10px;padding:4px 8px;
- background:#243b52;border-radius:20px;color:#b8d6ee
-}
-@media(min-width:700px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:500px){
- .formgrid{grid-template-columns:1fr}
- .hero h2{font-size:19px}
-}
+.badge{font-size:10px;padding:4px 8px;background:#243b52;border-radius:20px;color:#b8d6ee}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:500px){.formgrid{grid-template-columns:1fr}.hero h2{font-size:19px}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="brand">
-  <div class="logo">₹</div>
-  <div>
-   <h1>My Finance Manager</h1>
-   <div class="sub">Personal + CLUB 97 FITNESS · Online</div>
-  </div>
- </div>
- <span id="connection" class="badge">Not connected</span>
+<div class="brand">
+<div class="logo">₹</div>
+<div>
+<h1>My Finance Manager</h1>
+<div class="sub">Personal + CLUB 97 FITNESS · Online</div>
+</div>
+</div>
+<span id="connection" class="badge">Not connected</span>
 </header>
 
 <main>
-
 <section id="auth" class="auth panel">
- <h2>Secure login</h2>
- <p class="muted">Sign in or create your private finance account.</p>
+<h2>Secure login</h2>
+<p class="muted">Sign in or create your private finance account using your mobile number.</p>
 
- <label>Email</label>
- <input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label>Mobile number</label>
+<input id="mobile" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" placeholder="10-digit mobile number">
 
- <label>Password</label>
- <input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
 
- <div class="row">
-  <button class="primary" id="login">Login</button>
-  <button id="signup">Create account</button>
- </div>
+<div class="row">
+<button class="primary" id="login">Login</button>
+<button id="signup">Create account</button>
+</div>
 
- <p id="authMsg" class="muted"></p>
+<p id="authMsg" class="muted"></p>
 
- <div class="notice">
-  Your records are stored in your Supabase project.
-  Only your signed-in account can read its records.
- </div>
+<div class="notice">
+Your records are stored in your Supabase project. Sign in with your 10-digit mobile number and password. Only your signed-in account can read its records.
+</div>
 </section>
 
 <section id="app" class="hidden">
-
 <div class="hero">
- <h2>Your money, organised.</h2>
- <p>
-  Cloud-saved finance records for personal and CLUB 97 business tracking.
- </p>
+<h2>Your money, organised.</h2>
+<p>Cloud-saved finance records for personal and CLUB 97 business tracking. Add loan payments once; the app records them as one payment and includes them in expense totals without duplication.</p>
 </div>
 
 <div class="stats">
- <div class="stat">
-  <small>Outstanding loans</small>
-  <strong id="debt">₹0</strong>
- </div>
- <div class="stat">
-  <small>Monthly EMI total</small>
-  <strong id="emi">₹0</strong>
- </div>
- <div class="stat">
-  <small>Personal EMI remaining this month</small>
-  <strong id="personalRemain" class="green">₹0</strong>
- </div>
- <div class="stat">
-  <small>Business EMI remaining this month</small>
-  <strong id="businessRemain" class="green">₹0</strong>
- </div>
+<div class="stat"><small>Outstanding loans</small><strong id="debt">₹0</strong></div>
+<div class="stat"><small>Monthly EMI total</small><strong id="emi">₹0</strong></div>
+<div class="stat"><small>Personal EMI remaining this month</small><strong id="personalRemain" class="green">₹0</strong></div>
+<div class="stat"><small>Business EMI remaining this month</small><strong id="businessRemain" class="green">₹0</strong></div>
 </div>
 
 <div class="tabs">
- <button data-view="home" class="primary">Home</button>
- <button data-view="loans">Loans</button>
- <button data-view="payments">Payments</button>
- <button data-view="expenses">Expenses</button>
- <button data-view="income">Income</button>
- <button data-view="reports">Reports</button>
+<button data-view="home" class="primary">Home</button>
+<button data-view="loans">Loans</button>
+<button data-view="payments">Payments</button>
+<button data-view="expenses">Expenses</button>
+<button data-view="income">Income</button>
+<button data-view="reports">Reports</button>
 </div>
 
 <section id="home" class="view active">
-
- <div class="panel">
-  <div class="row">
-   <h3>Monthly overview</h3>
-   <span id="monthLabel" class="muted"></span>
-  </div>
-
-  <div class="stats">
-   <div class="stat">
-    <small>Income this month</small>
-    <strong id="monthIncome" class="green">₹0</strong>
-   </div>
-   <div class="stat">
-    <small>Expenses including loan payments</small>
-    <strong id="monthExpense" class="red">₹0</strong>
-   </div>
-  </div>
- </div>
-
- <div class="panel">
-  <h3>Quick actions</h3>
-  <div class="row">
-   <button class="primary" data-add="loan">＋ Loan</button>
-   <button data-add="payment">↗ EMI payment</button>
-   <button data-add="expense">− Expense</button>
-   <button data-add="income">＋ Income</button>
-  </div>
- </div>
-
+<div class="panel">
+<div class="row"><h3>Monthly overview</h3><span id="monthLabel" class="muted"></span></div>
+<div class="stats">
+<div class="stat"><small>Income this month</small><strong id="monthIncome" class="green">₹0</strong></div>
+<div class="stat"><small>Expenses incl. loan payments</small><strong id="monthExpense" class="red">₹0</strong></div>
+</div>
+</div>
+<div class="panel">
+<h3>Quick actions</h3>
+<div class="row">
+<button class="primary" data-add="loan">＋ Loan</button>
+<button data-add="payment">↗ EMI payment</button>
+<button data-add="expense">− Expense</button>
+<button data-add="income">＋ Income</button>
+</div>
+</div>
 </section>
 
 <section id="loans" class="view">
- <div class="row">
-  <h3>Loans & borrowings</h3>
-  <button class="primary" data-add="loan">＋ Add loan</button>
- </div>
- <div id="loanList" class="panel"></div>
+<div class="row"><h3>Loans & borrowings</h3><button class="primary" data-add="loan">＋ Add loan</button></div>
+<div id="loanList" class="panel"></div>
 </section>
 
 <section id="payments" class="view">
- <div class="row">
-  <h3>Loan payments</h3>
-  <button class="primary" data-add="payment">＋ Record payment</button>
- </div>
- <div id="paymentList" class="panel"></div>
+<div class="row"><h3>Loan payments</h3><button class="primary" data-add="payment">＋ Record payment</button></div>
+<div id="paymentList" class="panel"></div>
 </section>
 
 <section id="expenses" class="view">
- <div class="row">
-  <h3>Daily expenses</h3>
-  <button class="primary" data-add="expense">＋ Add expense</button>
- </div>
- <div id="expenseList" class="panel"></div>
+<div class="row"><h3>Daily expenses</h3><button class="primary" data-add="expense">＋ Add expense</button></div>
+<div id="expenseList" class="panel"></div>
 </section>
 
 <section id="income" class="view">
- <div class="row">
-  <h3>Income</h3>
-  <button class="primary" data-add="income">＋ Add income</button>
- </div>
- <div id="incomeList" class="panel"></div>
+<div class="row"><h3>Income</h3><button class="primary" data-add="income">＋ Add income</button></div>
+<div id="incomeList" class="panel"></div>
 </section>
 
 <section id="reports" class="view">
- <div class="panel">
-  <h3>This month</h3>
-  <div class="item row">Income <b id="rIncome">₹0</b></div>
-  <div class="item row">Expenses including EMI <b id="rExpense">₹0</b></div>
-  <div class="item row">Loan payments <b id="rPayments">₹0</b></div>
-  <div class="item row">Net cash flow <b id="rNet">₹0</b></div>
- </div>
+<div class="panel">
+<h3>This month</h3>
+<div class="item row">Income <b id="rIncome">₹0</b></div>
+<div class="item row">Expenses incl. EMI <b id="rExpense">₹0</b></div>
+<div class="item row">Loan payments <b id="rPayments">₹0</b></div>
+<div class="item row">Net cash flow <b id="rNet">₹0</b></div>
+</div>
 </section>
 
 <div class="panel row">
- <div>
-  <b id="userLabel">Signed in</b>
-  <small>Cloud account</small>
- </div>
- <button id="logout">Log out</button>
+<div><b id="userLabel">Signed in</b><small>Cloud account</small></div>
+<button id="logout">Log out</button>
 </div>
-
 </section>
 </main>
 
-<div id="modal" class="hidden"
- style="position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px">
-
- <div class="panel" style="width:min(560px,100%);max-height:90vh;overflow:auto;background:#17263b">
-
-  <div class="row">
-   <h3 id="modalTitle">Add record</h3>
-   <button id="closeModal">✕</button>
-  </div>
-
-  <div id="fields"></div>
-
-  <div class="row">
-   <button id="save" class="primary">Save</button>
-   <button id="cancel">Cancel</button>
-  </div>
-
-  <p id="formMsg" class="muted"></p>
- </div>
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px">
+<div class="panel" style="width:min(560px,100%);max-height:90vh;overflow:auto;background:#17263b">
+<div class="row"><h3 id="modalTitle">Add record</h3><button id="closeModal">✕</button></div>
+<div id="fields"></div>
+<div class="row"><button id="save" class="primary">Save</button><button id="cancel">Cancel</button></div>
+<p id="formMsg" class="muted"></p>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
-
 <script>
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const month=()=>today().slice(0,7);
 
-const rupee = n =>
- '₹' + Number(n || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
+let sb=null,user=null,records=[],editingType=null;
 
-const today = () => new Date().toISOString().slice(0,10);
-const month = () => today().slice(0,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let sb = null;
-let user = null;
-let records = [];
-let editingType = null;
+function msg(t){$('authMsg').textContent=t}
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;',
- '<':'&lt;',
- '>':'&gt;',
- '"':'&quot;',
- "'":'&#39;'
-}[c]));
-
-function msg(t){
- $('authMsg').textContent = t;
+// Mobile-only UI: maps a 10-digit mobile number to a private internal auth email.
+// Supabase Email confirmation must be OFF because this address cannot receive mail.
+function mobileAuthEmail(raw){
+const mobile=String(raw||'').replace(/\D/g,'');
+if(!/^[6-9]\d{9}$/.test(mobile))throw Error('Valid 10-digit Indian mobile number daalein.');
+return mobile+'@mfm-login.invalid';
 }
 
 function configReady(){
- return window.APP_CONFIG &&
- APP_CONFIG.supabaseUrl &&
- APP_CONFIG.supabaseAnonKey &&
- !APP_CONFIG.supabaseUrl.includes('YOUR_');
+return window.APP_CONFIG&&APP_CONFIG.supabaseUrl&&APP_CONFIG.supabaseAnonKey&&!APP_CONFIG.supabaseUrl.includes('YOUR_');
 }
 
 async function init(){
-
- if(!configReady()){
-  msg('Supabase configuration missing in config.js.');
-  return;
- }
-
- sb = window.supabase.createClient(
-  APP_CONFIG.supabaseUrl,
-  APP_CONFIG.supabaseAnonKey
- );
-
- $('connection').textContent = 'Supabase ready';
-
- const {data:{session}} = await sb.auth.getSession();
-
- if(session) await enter(session.user);
-
- sb.auth.onAuthStateChange(async(_e,s)=>{
-  if(s) await enter(s.user);
-  else leave();
- });
+if(!configReady()){
+msg('Pehle config.js mein Supabase URL aur publishable/anon key add karein.');
+return;
+}
+sb=window.supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
+$('connection').textContent='Supabase ready';
+const {data:{session}}=await sb.auth.getSession();
+if(session)await enter(session.user);
+sb.auth.onAuthStateChange(async(_e,s)=>{
+if(s)await enter(s.user);
+else leave();
+});
 }
 
 async function auth(action){
+if(!sb){msg('Supabase config.js set karke page reload karein.');return;}
 
- if(!sb){
-  msg('Set config.js and reload the page.');
-  return;
- }
-
- const email = $('email').value.trim();
- const password = $('password').value;
-
- if(!email || password.length < 8){
-  msg('Email and minimum 8-character password required.');
-  return;
- }
-
- msg('Please wait…');
-
- let res;
-
- if(action === 'signup'){
-  res = await sb.auth.signUp({email,password});
- }else{
-  res = await sb.auth.signInWithPassword({email,password});
- }
-
- if(res.error){
-  msg(res.error.message);
- }else if(action === 'signup' && !res.data.session){
-  msg('Account created. Check your email if confirmation is enabled.');
- }else{
-  msg('');
- }
+let email;
+try{
+email=mobileAuthEmail($('mobile').value);
+}catch(e){
+msg(e.message);
+return;
 }
 
-$('login').onclick = () => auth('login');
-$('signup').onclick = () => auth('signup');
-$('logout').onclick = () => sb.auth.signOut();
+const password=$('password').value;
+if(password.length<8){
+msg('Password kam se kam 8 characters ka hona chahiye.');
+return;
+}
+
+msg('Please wait…');
+
+try{
+const res=action==='signup'
+?await sb.auth.signUp({
+email,
+password,
+options:{data:{mobile:$('mobile').value.replace(/\D/g,'')}}
+})
+:await sb.auth.signInWithPassword({email,password});
+
+if(res.error){
+msg(res.error.message);
+return;
+}
+
+if(action==='signup'&&!res.data.session){
+msg('Account bana, lekin Supabase mein Email confirmation OFF karein. Phir isi mobile aur password se dobara login karein.');
+return;
+}
+
+msg(action==='signup'?'Account created. Login ho gaya.':'Login successful.');
+}catch(e){
+msg(e.message||String(e));
+}
+}
+
+$('login').onclick=()=>auth('login');
+$('signup').onclick=()=>auth('signup');
+$('logout').onclick=()=>sb.auth.signOut();
 
 function leave(){
- user = null;
- $('auth').classList.remove('hidden');
- $('app').classList.add('hidden');
+user=null;
+$('auth').classList.remove('hidden');
+$('app').classList.add('hidden');
 }
 
 async function enter(u){
- user = u;
- $('auth').classList.add('hidden');
- $('app').classList.remove('hidden');
- $('userLabel').textContent = u.email || 'Signed in';
- await load();
+user=u;
+$('auth').classList.add('hidden');
+$('app').classList.remove('hidden');
+$('userLabel').textContent=u.user_metadata?.mobile||'Signed in';
+await load();
 }
 
 async function load(){
-
- const {data,error} = await sb
-  .from('finance_records')
-  .select('*')
-  .order('created_at',{ascending:false});
-
- if(error){
-  alert('Load error: '+error.message);
-  return;
- }
-
- records = data || [];
- render();
+const {data,error}=await sb.from('finance_records').select('*').order('created_at',{ascending:false});
+if(error){alert('Load error: '+error.message);return;}
+records=data||[];
+render();
 }
 
 function of(type){
- return records
-  .filter(r=>r.record_type===type)
-  .map(r=>({...r.data,_id:r.id}));
+return records.filter(r=>r.record_type===type).map(r=>({...r.data,_id:r.id}));
 }
 
 function currentMonth(list){
- return list.filter(x=>(x.date||'').slice(0,7)===month());
+return list.filter(x=>(x.date||'').slice(0,7)===month());
 }
 
 function render(){
+const loans=of('loan'),payments=of('payment'),expenses=of('expense'),income=of('income');
+const outstanding=loans.reduce((s,l)=>s+Number(l.outstanding??l.amount??0),0);
+const emi=loans.reduce((s,l)=>s+Number(l.emi||0),0);
+const mp=currentMonth(payments);
+const paidPersonal=mp.filter(p=>p.account==='Personal').reduce((s,p)=>s+Number(p.amount||0),0);
+const paidBusiness=mp.filter(p=>p.account==='CLUB 97 FITNESS').reduce((s,p)=>s+Number(p.amount||0),0);
+const personalDue=loans.filter(l=>l.account==='Personal').reduce((s,l)=>s+Number(l.emi||0),0);
+const businessDue=loans.filter(l=>l.account==='CLUB 97 FITNESS').reduce((s,l)=>s+Number(l.emi||0),0);
 
- const loans = of('loan');
- const payments = of('payment');
- const expenses = of('expense');
- const income = of('income');
+$('debt').textContent=rupee(outstanding);
+$('emi').textContent=rupee(emi);
+$('personalRemain').textContent=rupee(Math.max(0,personalDue-paidPersonal));
+$('businessRemain').textContent=rupee(Math.max(0,businessDue-paidBusiness));
+$('monthLabel').textContent=month();
 
- const outstanding = loans.reduce(
-  (s,l)=>s+Number(l.outstanding ?? l.amount ?? 0),0
- );
+const mi=currentMonth(income).reduce((s,x)=>s+Number(x.amount||0),0);
+const me=currentMonth(expenses).reduce((s,x)=>s+Number(x.amount||0),0)+mp.reduce((s,x)=>s+Number(x.amount||0),0);
 
- const emi = loans.reduce(
-  (s,l)=>s+Number(l.emi||0),0
- );
+$('monthIncome').textContent=rupee(mi);
+$('monthExpense').textContent=rupee(me);
+$('rIncome').textContent=rupee(mi);
+$('rExpense').textContent=rupee(me);
+$('rPayments').textContent=rupee(mp.reduce((s,x)=>s+Number(x.amount||0),0));
+$('rNet').textContent=rupee(mi-me);
 
- const mp = currentMonth(payments);
+const list=(id,arr,fn)=>$(id).innerHTML=arr.length?arr.map(fn).join(''):'<div class="empty">No records yet.</div>';
 
- const paidPersonal = mp
-  .filter(p=>p.account==='Personal')
-  .reduce((s,p)=>s+Number(p.amount||0),0);
+list('loanList',loans,l=>`<div class="item"><div class="row"><b>${esc(l.name)}</b><span class="badge">${esc(l.account)}</span></div><small>${esc(l.lender||'')} · EMI ${rupee(l.emi)}</small><div class="row"><b>${rupee(l.outstanding??l.amount)}</b><button onclick="removeRec('${l._id}')">Delete</button></div></div>`);
 
- const paidBusiness = mp
-  .filter(p=>p.account==='CLUB 97 FITNESS')
-  .reduce((s,p)=>s+Number(p.amount||0),0);
+list('paymentList',payments,p=>`<div class="item"><div class="row"><b>${esc(p.loanName)}</b><b>${rupee(p.amount)}</b></div><small>${esc(p.date)} · ${esc(p.account)} · Principal ${rupee(p.principal)} · Interest ${rupee(p.interest)}</small></div>`);
 
- const personalDue = loans
-  .filter(l=>l.account==='Personal')
-  .reduce((s,l)=>s+Number(l.emi||0),0);
+list('expenseList',[...expenses.map(e=>({...e,_kind:'expense'})),...payments.map(p=>({...p,title:'Loan / EMI payment · '+(p.loanName||'Loan'),category:'Loan payment',_kind:'payment'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')),e=>`<div class="item"><div class="row"><b>${esc(e.title)}</b><b class="red">${rupee(e.amount)}</b></div><small>${esc(e.date)} · ${esc(e.account)} · ${esc(e.category||'')}${e._kind==='payment'?' · linked payment':''}</small></div>`);
 
- const businessDue = loans
-  .filter(l=>l.account==='CLUB 97 FITNESS')
-  .reduce((s,l)=>s+Number(l.emi||0),0);
-
- $('debt').textContent = rupee(outstanding);
- $('emi').textContent = rupee(emi);
-
- $('personalRemain').textContent =
-  rupee(Math.max(0,personalDue-paidPersonal));
-
- $('businessRemain').textContent =
-  rupee(Math.max(0,businessDue-paidBusiness));
-
- $('monthLabel').textContent = month();
-
- const mi = currentMonth(income)
-  .reduce((s,x)=>s+Number(x.amount||0),0);
-
- const me = currentMonth(expenses)
-  .reduce((s,x)=>s+Number(x.amount||0),0)
-  + mp.reduce((s,x)=>s+Number(x.amount||0),0);
-
- $('monthIncome').textContent = rupee(mi);
- $('monthExpense').textContent = rupee(me);
-
- $('rIncome').textContent = rupee(mi);
- $('rExpense').textContent = rupee(me);
- $('rPayments').textContent = rupee(
-  mp.reduce((s,x)=>s+Number(x.amount||0),0)
- );
- $('rNet').textContent = rupee(mi-me);
-
- const list = (id,arr,fn) => {
-  $(id).innerHTML = arr.length
-   ? arr.map(fn).join('')
-   : '<div class="empty">No records yet.</div>';
- };
-
- list('loanList',loans,l=>`
-  <div class="item">
-   <div class="row">
-    <b>${esc(l.name)}</b>
-    <span class="badge">${esc(l.account)}</span>
-   </div>
-   <small>${esc(l.lender||'')} · EMI ${rupee(l.emi)}</small>
-   <div class="row">
-    <b>${rupee(l.outstanding??l.amount)}</b>
-    <button onclick="removeRec('${l._id}')">Delete</button>
-   </div>
-  </div>
- `);
-
- list('paymentList',payments,p=>`
-  <div class="item">
-   <div class="row">
-    <b>${esc(p.loanName)}</b>
-    <b>${rupee(p.amount)}</b>
-   </div>
-   <small>
-    ${esc(p.date)} · ${esc(p.account)}
-    · Principal ${rupee(p.principal)}
-    · Interest ${rupee(p.interest)}
-   </small>
-  </div>
- `);
-
- const expenseRows = [
-  ...expenses.map(e=>({...e,_kind:'expense'})),
-  ...payments.map(p=>({
-   ...p,
-   title:'Loan / EMI payment · '+(p.loanName||'Loan'),
-   category:'Loan payment',
-   _kind:'payment'
-  }))
- ].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-
- list('expenseList',expenseRows,e=>`
-  <div class="item">
-   <div class="row">
-    <b>${esc(e.title)}</b>
-    <b class="red">${rupee(e.amount)}</b>
-   </div>
-   <small>
-    ${esc(e.date)} · ${esc(e.account)}
-    · ${esc(e.category||'')}
-   </small>
-  </div>
- `);
-
- list('incomeList',income,i=>`
-  <div class="item">
-   <div class="row">
-    <b>${esc(i.title)}</b>
-    <b class="green">${rupee(i.amount)}</b>
-   </div>
-   <small>${esc(i.date)} · ${esc(i.account)}</small>
-  </div>
- `);
+list('incomeList',income,i=>`<div class="item"><div class="row"><b>${esc(i.title)}</b><b class="green">${rupee(i.amount)}</b></div><small>${esc(i.date)} · ${esc(i.account)}</small></div>`);
 }
 
 async function saveRec(type,data){
-
- const {error} = await sb
-  .from('finance_records')
-  .insert({
-   user_id:user.id,
-   record_type:type,
-   data
-  });
-
- if(error) throw error;
-
- await load();
+const {error}=await sb.from('finance_records').insert({user_id:user.id,record_type:type,data});
+if(error)throw error;
+await load();
 }
 
 async function removeRec(id){
-
- if(!confirm('Delete this record?')) return;
-
- const {error} = await sb
-  .from('finance_records')
-  .delete()
-  .eq('id',id);
-
- if(error) alert(error.message);
- else load();
+if(!confirm('Delete this record?'))return;
+const {error}=await sb.from('finance_records').delete().eq('id',id);
+if(error)alert(error.message);
+else load();
 }
-
-window.removeRec = removeRec;
+window.removeRec=removeRec;
 
 function field(label,name,type='text',extra=''){
- return `
-  <label>${label}</label>
-  <input name="${name}" type="${type}" ${extra}>
- `;
+return `<label>${label}</label><input name="${name}" type="${type}" ${extra}>`;
 }
 
 function select(label,name,opts){
- return `
-  <label>${label}</label>
-  <select name="${name}">
-   ${opts.map(o=>`<option>${o}</option>`).join('')}
-  </select>
- `;
+return `<label>${label}</label><select name="${name}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
 }
 
 function openForm(type){
+editingType=type;
+$('modal').classList.remove('hidden');
+$('modalTitle').textContent={loan:'Add loan',payment:'Record EMI / loan payment',expense:'Add expense',income:'Add income'}[type];
+let h='';
 
- editingType = type;
- $('modal').classList.remove('hidden');
+if(type==='loan')h=field('Loan / lender name','name')+field('Lender / person','lender')+select('Account','account',['Personal','CLUB 97 FITNESS'])+field('Original loan amount','amount','number','step="0.01"')+field('Current outstanding','outstanding','number','step="0.01"')+field('Monthly EMI','emi','number','step="0.01"')+field('Interest rate % (optional)','rate','number','step="0.01"')+field('Due day (1–31)','dueDay','number');
 
- $('modalTitle').textContent = {
-  loan:'Add loan',
-  payment:'Record EMI / loan payment',
-  expense:'Add expense',
-  income:'Add income'
- }[type];
+if(type==='payment')h=select('Select loan','loanId',of('loan').map(l=>`${l._id}|||${l.name}|||${l.account}`))+field('Payment amount','amount','number','step="0.01"')+field('Principal portion','principal','number','step="0.01"')+field('Interest portion','interest','number','step="0.01"')+field('Date','date','date',`value="${today()}"`);
 
- let h = '';
+if(type==='expense')h=field('Expense title','title')+select('Account','account',['Personal','CLUB 97 FITNESS'])+field('Amount','amount','number','step="0.01"')+field('Category','category')+field('Date','date','date',`value="${today()}"`);
 
- if(type==='loan'){
+if(type==='income')h=field('Income title','title')+select('Account','account',['Personal','CLUB 97 FITNESS'])+field('Amount','amount','number','step="0.01"')+field('Category','category')+field('Date','date','date',`value="${today()}"`);
 
-  h =
-   field('Loan / lender name','name')+
-   field('Lender / person','lender')+
-   select('Account','account',['Personal','CLUB 97 FITNESS'])+
-   field('Original loan amount','amount','number','step="0.01"')+
-   field('Current outstanding','outstanding','number','step="0.01"')+
-   field('Monthly EMI','emi','number','step="0.01"')+
-   field('Interest rate % (optional)','rate','number','step="0.01"')+
-   field('Due day (1–31)','dueDay','number');
-
- }
-
- if(type==='payment'){
-
-  h =
-   select(
-    'Select loan',
-    'loanId',
-    of('loan').map(l=>`${l._id}|||${l.name}|||${l.account}`)
-   )+
-   field('Payment amount','amount','number','step="0.01"')+
-   field('Principal portion','principal','number','step="0.01"')+
-   field('Interest portion','interest','number','step="0.01"')+
-   field('Date','date','date',`value="${today()}"`);
-
- }
-
- if(type==='expense'){
-
-  h =
-   field('Expense title','title')+
-   select('Account','account',['Personal','CLUB 97 FITNESS'])+
-   field('Amount','amount','number','step="0.01"')+
-   field('Category','category')+
-   field('Date','date','date',`value="${today()}"`);
-
- }
-
- if(type==='income'){
-
-  h =
-   field('Income title','title')+
-   select('Account','account',['Personal','CLUB 97 FITNESS'])+
-   field('Amount','amount','number','step="0.01"')+
-   field('Category','category')+
-   field('Date','date','date',`value="${today()}"`);
-
- }
-
- $('fields').innerHTML = h;
- $('formMsg').textContent = '';
+$('fields').innerHTML=h;
+$('formMsg').textContent='';
 }
 
-document.querySelectorAll('[data-add]').forEach(b=>{
- b.onclick = ()=>openForm(b.dataset.add);
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openForm(b.dataset.add));
+
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+$(b.dataset.view).classList.add('active');
+document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('primary',x===b));
 });
 
-document.querySelectorAll('[data-view]').forEach(b=>{
- b.onclick = ()=>{
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  $(b.dataset.view).classList.add('active');
+function closeForm(){$('modal').classList.add('hidden');}
+$('closeModal').onclick=$('cancel').onclick=closeForm;
 
-  document.querySelectorAll('[data-view]').forEach(x=>{
-   x.classList.toggle('primary',x===b);
-  });
- };
-});
+$('save').onclick=async()=>{
+try{
+const f=Object.fromEntries([...$('fields').querySelectorAll('input,select')].map(x=>[x.name,x.value]));
 
-function closeForm(){
- $('modal').classList.add('hidden');
+if(editingType==='loan'){
+if(!f.name||Number(f.amount)<0)throw Error('Loan name and amount required');
+await saveRec('loan',{...f,amount:+f.amount,outstanding:f.outstanding===''?+f.amount:+f.outstanding,emi:+f.emi||0,rate:+f.rate||0});
+}
+else if(editingType==='payment'){
+const [id,name,account]=f.loanId.split('|||');
+const loan=of('loan').find(x=>x._id===id);
+if(!loan)throw Error('Select a valid loan');
+const amount=+f.amount;
+const principal=f.principal===''?amount:+f.principal;
+const interest=+f.interest||0;
+if(amount<=0||principal+interest>amount+0.01)throw Error('Check payment amount and principal/interest split');
+await saveRec('payment',{loanId:id,loanName:loan.name,account:loan.account,amount,principal,interest,date:f.date||today()});
+const {error}=await sb.from('finance_records').update({data:{...loan,outstanding:Math.max(0,Number(loan.outstanding??loan.amount)-principal)}}).eq('id',id);
+if(error)throw error;
+}
+else{
+if(!f.title||+f.amount<=0)throw Error('Title and positive amount required');
+await saveRec(editingType,{...f,amount:+f.amount,date:f.date||today()});
 }
 
-$('closeModal').onclick = closeForm;
-$('cancel').onclick = closeForm;
-
-$('save').onclick = async()=>{
-
- try{
-
-  const f = Object.fromEntries(
-   [...$('fields').querySelectorAll('input,select')]
-    .map(x=>[x.name,x.value])
-  );
-
-  if(editingType==='loan'){
-
-   if(!f.name || Number(f.amount)<0){
-    throw Error('Loan name and amount required');
-   }
-
-   await saveRec('loan',{
-    ...f,
-    amount:+f.amount,
-    outstanding:f.outstanding===''?+f.amount:+f.outstanding,
-    emi:+f.emi||0,
-    rate:+f.rate||0
-   });
-
-  }else if(editingType==='payment'){
-
-   const [id,name,account] = f.loanId.split('|||');
-
-   const loan = of('loan').find(x=>x._id===id);
-
-   if(!loan) throw Error('Select a valid loan');
-
-   const amount = +f.amount;
-   const principal = f.principal===''?amount:+f.principal;
-   const interest = +f.interest||0;
-
-   if(amount<=0 || principal+interest>amount+0.01){
-    throw Error('Check payment amount and principal/interest split');
-   }
-
-   await saveRec('payment',{
-    loanId:id,
-    loanName:loan.name,
-    account:loan.account,
-    amount,
-    principal,
-    interest,
-    date:f.date||today()
-   });
-
-   const {error} = await sb
-    .from('finance_records')
-    .update({
-     data:{
-      ...loan,
-      outstanding:Math.max(
-       0,
-       Number(loan.outstanding??loan.amount)-principal
-      )
-     }
-    })
-    .eq('id',id);
-
-   if(error) throw error;
-
-  }else{
-
-   if(!f.title || +f.amount<=0){
-    throw Error('Title and positive amount required');
-   }
-
-   await saveRec(editingType,{
-    ...f,
-    amount:+f.amount,
-    date:f.date||today()
-   });
-
-  }
-
-  closeForm();
-  await load();
-
- }catch(e){
-  $('formMsg').textContent = e.message||String(e);
- }
+closeForm();
+await load();
+}catch(e){
+$('formMsg').textContent=e.message||String(e);
+}
 };
 
 async function importBackup(file){
-
- const x = JSON.parse(await file.text());
-
- if(!x || !Array.isArray(x.loans) || !Array.isArray(x.payments)){
-  throw Error('This is not a recognised finance JSON backup.');
- }
-
- if(!confirm(
-  `Import ${x.loans.length} loans, ${x.payments.length} payments and ${
-   Array.isArray(x.expenses)?x.expenses.length:0
-  } expenses? Existing cloud records will be kept.`
- )) return;
-
- const rows = [];
-
- for(const l of x.loans){
-  rows.push({
-   user_id:user.id,
-   record_type:'loan',
-   data:{
-    ...l,
-    account:l.category||l.account||'Personal'
-   }
-  });
- }
-
- for(const p of x.payments){
-  rows.push({
-   user_id:user.id,
-   record_type:'payment',
-   data:p
-  });
- }
-
- for(const e of (x.expenses||[])){
-  rows.push({
-   user_id:user.id,
-   record_type:'expense',
-   data:e
-  });
- }
-
- for(const i of (x.incomes||[])){
-  rows.push({
-   user_id:user.id,
-   record_type:'income',
-   data:i
-  });
- }
-
- for(let n=0;n<rows.length;n+=100){
-
-  const {error} = await sb
-   .from('finance_records')
-   .insert(rows.slice(n,n+100));
-
-  if(error) throw error;
- }
-
- await load();
-
- alert('Import complete. Existing cloud records were preserved.');
+const x=JSON.parse(await file.text());
+if(!x||!Array.isArray(x.loans)||!Array.isArray(x.payments))throw Error('This is not a recognised My Finance Manager JSON backup.');
+if(!confirm(`Import ${x.loans.length} loans, ${x.payments.length} payments and ${Array.isArray(x.expenses)?x.expenses.length:0} expenses into this signed-in account? Existing cloud records will be kept.`))return;
+const rows=[];
+for(const l of x.loans)rows.push({user_id:user.id,record_type:'loan',data:{...l,account:l.category||l.account||'Personal'}});
+for(const p of x.payments)rows.push({user_id:user.id,record_type:'payment',data:p});
+for(const e of (x.expenses||[]))rows.push({user_id:user.id,record_type:'expense',data:e});
+for(const i of (x.incomes||[]))rows.push({user_id:user.id,record_type:'income',data:i});
+for(let n=0;n<rows.length;n+=100){
+const {error}=await sb.from('finance_records').insert(rows.slice(n,n+100));
+if(error)throw error;
+}
+await load();
+alert('Import complete. Existing cloud records were preserved.');
 }
 
-const importBtn = document.createElement('button');
-
-importBtn.textContent = 'Import V12 backup';
-
-importBtn.onclick = ()=>{
- const i = document.createElement('input');
- i.type = 'file';
- i.accept = '.json,application/json';
-
- i.onchange = async()=>{
-  try{
-   await importBackup(i.files[0]);
-  }catch(e){
-   alert('Import failed: '+e.message);
-  }
- };
-
- i.click();
+const importBtn=document.createElement('button');
+importBtn.textContent='Import V12 backup';
+importBtn.onclick=()=>{
+const i=document.createElement('input');
+i.type='file';
+i.accept='.json,application/json';
+i.onchange=async()=>{
+try{await importBackup(i.files[0]);}
+catch(e){alert('Import failed: '+e.message);}
 };
-
+i.click();
+};
 $('logout').before(importBtn);
 
 init();
